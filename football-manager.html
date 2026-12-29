@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111714">
+    <meta name="description" content="A browser-based football management career.">
+    <title>Touchline — Football Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./football manager.css">
+    <script src="./football manager.js" defer></script>
+</head>
+<body>
+    <main id="main-menu" class="menu-screen">
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <header class="menu-header">
+            <a class="brand" href="./index.html"><span class="brand-mark">T</span> TOUCHLINE</a>
+            <span class="build-tag">CAREER SIMULATOR <i></i> PHASE 09</span>
+        </header>
+        <section class="menu-content" aria-labelledby="menu-title">
+            <span class="kicker"><span class="live-dot"></span> YOUR NEXT CHAPTER STARTS HERE</span>
+            <h1 id="menu-title">The touchline<br><span>is yours.</span></h1>
+            <p class="menu-copy">Build a club into a legacy. Every decision starts with the people, the plan, and the pressure.</p>
+            <div class="menu-actions">
+                <button class="primary-button menu-action" data-action="new-career" type="button"><span>＋</span> New career <b aria-hidden="true">→</b></button>
+                <button class="secondary-button menu-action" data-action="load-career" type="button"><span>▣</span> Load career <b id="save-count">0 saves</b></button>
+                <button class="secondary-button menu-action" data-action="settings" type="button"><span>⚙</span> Settings <b aria-hidden="true">→</b></button>
+            </div>
+            <p class="menu-footnote">Autosaves in this browser · Up to 3 career slots</p>
+        </section>
+        <aside class="menu-side-note" aria-hidden="true"><span>01</span><i></i> BUILD YOUR LEGACY</aside>
+        <footer class="menu-footer"><span>TOUCHLINE FOOTBALL GROUP</span><span class="maker-credit">made by frost phantom on vs code</span><span>AN ORIGINAL FOOTBALL MANAGEMENT GAME</span></footer>
+    </main>
+
+    <main id="career-setup" class="setup-screen" hidden>
+        <header class="setup-header">
+            <button class="brand brand-button" data-action="main-menu" type="button"><span class="brand-mark">T</span> TOUCHLINE</button>
+            <span class="build-tag">NEW CAREER <i></i> MANAGER PROFILE</span>
+        </header>
+        <section class="setup-layout" aria-labelledby="setup-title">
+            <div class="setup-intro">
+                <span class="kicker">A NEW ERA BEGINS</span>
+                <h1 id="setup-title">Choose your<br>starting point.</h1>
+                <p>Pick a club and introduce yourself to the board. Your career will be saved locally in this browser.</p>
+                <div class="setup-callout"><span>✦</span><p><strong>Complete career mode</strong><br>Shape the squad, develop players, compete for the title, and build club facilities.</p></div>
+            </div>
+            <form id="career-form" class="setup-form">
+                <label class="form-label" for="manager-name">Manager name
+                    <input id="manager-name" name="manager" maxlength="28" value="Alex Morgan" required autocomplete="name">
+                </label>
+                <fieldset class="club-picker">
+                    <legend>Choose your club</legend>
+                    <div class="club-options" id="club-options"></div>
+                </fieldset>
+                <label class="form-label" for="career-slot">Save slot
+                    <select id="career-slot" name="slot">
+                        <option value="1">Career slot 1</option>
+                        <option value="2">Career slot 2</option>
+                        <option value="3">Career slot 3</option>
+                    </select>
+                </label>
+                <p id="setup-message" class="form-message" aria-live="polite"></p>
+                <button class="primary-button create-career-button" type="submit">Start your career <b aria-hidden="true">→</b></button>
+                <button class="text-button" data-action="main-menu" type="button">← Back to main menu</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="game-shell" class="game-shell" hidden>
+        <aside class="sidebar">
+            <button class="brand sidebar-brand" data-action="main-menu" type="button"><span class="brand-mark">T</span><span>TOUCHLINE<small>CAREER MODE</small></span></button>
+            <div class="sidebar-club">
+                <span class="club-badge" id="sidebar-badge">A</span>
+                <span><strong id="sidebar-club-name">Club</strong><small id="sidebar-season">Season 2026/27</small></span>
+                <span class="online-dot" aria-label="Career active"></span>
+            </div>
+            <nav class="side-nav" aria-label="Career navigation">
+                <span class="nav-caption">CAREER</span>
+                <button class="nav-item is-active" data-page="overview" type="button"><span>▦</span> Overview</button>
+                <button class="nav-item" data-page="squad" type="button"><span>♙</span> Squad</button>
+                <button class="nav-item" data-page="tactics" type="button"><span>⌘</span> Tactics</button>
+                <button class="nav-item" data-page="matches" type="button"><span>◷</span> Matches</button>
+                <button class="nav-item" data-page="transfers" type="button"><span>⇄</span> Transfers</button>
+                <button class="nav-item" data-page="scouting" type="button"><span>⌕</span> Scouting</button>
+                <button class="nav-item" data-page="training" type="button"><span>✳</span> Training</button>
+                <button class="nav-item" data-page="competitions" type="button"><span>▤</span> Competitions</button>
+                <button class="nav-item" data-page="finances" type="button"><span>◈</span> Finances</button>
+                <button class="nav-item" data-page="club-management" type="button"><span>⚑</span> Club management</button>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="save-state"><span class="save-icon">✓</span><span><strong>Career saved</strong><small id="last-saved">Autosave enabled</small></span></div>
+                <button class="sidebar-action" data-action="save-career" type="button">Save career <span>⌘S</span></button>
+                <button class="sidebar-action" data-action="settings" type="button">Settings <span>⚙</span></button>
+            </div>
+        </aside>
+
+        <section class="main-panel">
+            <header class="topbar">
+                <div class="breadcrumb"><span>CAREER</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+                <div class="topbar-actions"><span class="date-pill"><span>◷</span><span id="current-date">Monday, 1 August 2026</span></span><button class="avatar-button" id="manager-avatar" type="button" aria-label="Manager profile">AM</button></div>
+            </header>
+            <div id="dashboard-page" class="dashboard-page">
+                <section class="welcome-row">
+                    <div><span class="kicker">CLUB OVERVIEW <span class="season-chip">PRE-SEASON</span></span><h1>Welcome to the dugout, <span id="welcome-manager">Alex</span>.</h1><p id="welcome-copy">The board is ready to hear your vision. Let's make this season count.</p></div>
+                    <button class="primary-button continue-button" data-action="continue-week" type="button"><span>Continue</span><b aria-hidden="true">→</b></button>
+                </section>
+                <div id="dashboard-notice" class="dashboard-notice" role="status" hidden></div>
+                <section class="dashboard-grid">
+                    <article class="panel club-card">
+                        <div class="panel-heading"><div><span class="kicker">YOUR CLUB</span><h2 id="club-title">Club</h2></div><button class="icon-button" data-action="club-info" type="button" aria-label="About this club">↗</button></div>
+                        <div class="club-hero">
+                            <div class="large-crest" id="large-crest">A</div>
+                            <div><strong id="club-league">Premier Division</strong><span id="club-ground">Home ground · 60,000 capacity</span></div>
+                            <span class="club-status">ACTIVE</span>
+                        </div>
+                        <div class="club-stats">
+                            <div><span>Board confidence</span><strong id="board-confidence">72%</strong><i class="confidence-track"><b id="confidence-bar"></b></i></div>
+                            <div><span>Season objective</span><strong id="club-objective">Qualify for Europe</strong><small id="objective-subtitle">Board expectation</small></div>
+                        </div>
+                    </article>
+                    <article class="panel profile-card">
+                        <div class="panel-heading"><div><span class="kicker">MANAGER PROFILE</span><h2>Your profile</h2></div><span class="profile-level">LVL 01</span></div>
+                        <div class="profile-identity"><div class="profile-avatar" id="profile-avatar">AM</div><div><strong id="profile-name">Alex Morgan</strong><span>First-team manager</span></div></div>
+                        <div class="profile-details"><div><span>Career started</span><strong id="career-started">1 Aug 2026</strong></div><div><span>Season</span><strong id="profile-season">2026/27</strong></div></div>
+                        <div class="profile-xp"><span>Career experience</span><strong>0 / 1,000 XP</strong><i><b></b></i></div>
+                    </article>
+                    <article class="panel fixtures-card">
+                        <div class="panel-heading"><div><span class="kicker">NEXT UP</span><h2>Upcoming fixtures</h2></div><button class="plain-link" data-page="matches" type="button">Schedule →</button></div>
+                        <div id="upcoming-fixtures" class="fixture-list"></div>
+                    </article>
+                    <article class="panel table-card">
+                        <div class="panel-heading"><div><span class="kicker">LEAGUE RACE</span><h2>Table snapshot</h2></div><span class="live-label"><i></i> PRE-SEASON</span></div>
+                        <div class="table-wrap"><table class="league-table"><thead><tr><th>POS</th><th>CLUB</th><th>P</th><th>GD</th><th>PTS</th></tr></thead><tbody id="league-table"></tbody></table></div>
+                        <button class="table-footer" data-page="matches" type="button">View competition overview <span>→</span></button>
+                    </article>
+                    <article class="panel squad-card">
+                        <div class="panel-heading"><div><span class="kicker">FIRST TEAM</span><h2>Squad overview</h2></div><button class="plain-link" data-page="squad" type="button">Squad hub →</button></div>
+                        <div class="squad-summary"><div class="squad-count"><strong id="squad-count">24</strong><span>First-team players</span></div><div class="squad-rating"><span>Squad strength</span><strong id="squad-strength">83 <small>OVR</small></strong></div><div class="squad-availability"><span class="availability-dot"></span><span id="player-availability">All players available</span></div></div>
+                        <div id="featured-players" class="featured-players"></div>
+                        <p class="squad-data-note">Real clubs &amp; player identities · estimated game attributes</p>
+                    </article>
+                    <article class="panel finance-card">
+                        <div class="panel-heading"><div><span class="kicker">CLUB FINANCES</span><h2>Financial health</h2></div><button class="plain-link" data-page="finances" type="button">Full report →</button></div>
+                        <div class="finance-balance"><div><span>Transfer budget</span><strong id="transfer-budget">£55.0m</strong></div><span class="finance-trend">↗ <span>Board approved</span></span></div>
+                        <div class="finance-bars"><div><span>Wage budget <strong id="wage-budget">£2.4m / week</strong></span><i><b id="wage-bar"></b></i></div><div><span>Season projection <strong id="season-projection">Stable</strong></span><i class="projection-track"><b></b></i></div></div>
+                    </article>
+                    <article class="panel news-card">
+                        <div class="panel-heading"><div><span class="kicker">AROUND THE CLUB</span><h2>News &amp; inbox</h2></div><span class="inbox-count" id="inbox-count">3</span></div>
+                        <div id="news-list" class="news-list"></div>
+                    </article>
+                    <article class="panel results-card">
+                        <div class="panel-heading"><div><span class="kicker">RECENT FORM</span><h2>Latest results</h2></div><span id="form-indicator" class="form-indicator">— — — — —</span></div>
+                        <div id="recent-results" class="recent-results"></div>
+                    </article>
+                </section>
+                <footer class="dashboard-footer"><span>TOUCHLINE CAREER MODE <i></i> PHASE 05 BUILD</span><span>Changes autosave to this browser</span></footer>
+            </div>
+            <section id="section-page" class="section-page" hidden></section>
+        </section>
+    </div>
+
+    <dialog id="settings-dialog" class="modal">
+        <form method="dialog" class="modal-header"><div><span class="kicker">PREFERENCES</span><h2>Settings</h2></div><button class="icon-button" value="close" aria-label="Close settings">×</button></form>
+        <div class="settings-content">
+            <label class="setting-row"><span><strong>Interface scale</strong><small>Adjust the dashboard density</small></span><select id="density-setting"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+            <label class="setting-row"><span><strong>Reduce motion</strong><small>Minimize interface animations</small></span><input id="motion-setting" type="checkbox"></label>
+            <label class="setting-row"><span><strong>Accent colour</strong><small>Choose your clubroom highlight</small></span><select id="accent-setting"><option value="lime">Touchline lime</option><option value="sky">Sky blue</option><option value="amber">Amber</option></select></label>
+            <p id="settings-message" class="form-message" aria-live="polite">Preferences are saved in this browser.</p>
+        </div>
+    </dialog>
+
+    <dialog id="load-dialog" class="modal">
+        <form method="dialog" class="modal-header"><div><span class="kicker">CAREER ARCHIVE</span><h2>Load a career</h2></div><button class="icon-button" value="close" aria-label="Close career archive">×</button></form>
+        <div id="save-list" class="save-list"></div>
+        <p id="load-message" class="form-message" aria-live="polite"></p>
+    </dialog>
+
+    <dialog id="info-dialog" class="modal info-modal">
+        <form method="dialog" class="modal-header"><div><span class="kicker">CLUB BRIEFING</span><h2 id="info-title">Club information</h2></div><button class="icon-button" value="close" aria-label="Close briefing">×</button></form>
+        <div id="info-content" class="info-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
